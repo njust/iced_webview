@@ -15,6 +15,10 @@ iced_runtime.workspace = true
 url.workspace = true
 wry.workspace = true
 
+[features]
+# Enables the web inspector in release builds; see `Webview::devtools`.
+devtools = ["wry/devtools"]
+
 [workspace]
 members = [
   "examples/*",
@@ -37,7 +41,7 @@ iced_core = "0.15.0-dev"
 iced_runtime = "0.15.0-dev"
 
 url = "2.5"
-wry = "0.55"
+wry = "0.57"
 
 [patch.crates-io]
 iced.git = "https://github.com/njust/iced.git"
