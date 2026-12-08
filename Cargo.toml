@@ -1,0 +1,55 @@
+[package]
+name = "iced_webview"
+description = "A webview widget for iced, powered by wry"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+categories.workspace = true
+keywords.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+iced_core.workspace = true
+iced_runtime.workspace = true
+url.workspace = true
+wry.workspace = true
+
+[workspace]
+members = [
+  "examples/*",
+]
+
+[workspace.package]
+version = "0.15.0-dev"
+authors = ["Héctor Ramón Jiménez <hector@hecrj.dev>"]
+edition = "2024"
+license = "MIT"
+categories = ["gui"]
+keywords = ["gui", "ui", "widgets", "webview", "iced"]
+rust-version = "1.85"
+
+[workspace.dependencies]
+iced_webview = { version = "0.15.0-dev", path = "." }
+
+iced = "0.15.0-dev"
+iced_core = "0.15.0-dev"
+iced_runtime = "0.15.0-dev"
+
+url = "2.5"
+wry = "0.55"
+
+[patch.crates-io]
+iced.git = "https://github.com/iced-rs/iced.git"
+iced.rev = "c3d2cfd0a8503fd4b13754467953b427be259c55"
+
+iced_core.git = "https://github.com/iced-rs/iced.git"
+iced_core.rev = "c3d2cfd0a8503fd4b13754467953b427be259c55"
+
+iced_runtime.git = "https://github.com/iced-rs/iced.git"
+iced_runtime.rev = "c3d2cfd0a8503fd4b13754467953b427be259c55"
+
+# For testing new bleeding edge iced features
+# iced.path = "../../iced"
+# iced_core.path = "../../iced/core"
+# iced_runtime.path = "../../iced/runtime"
