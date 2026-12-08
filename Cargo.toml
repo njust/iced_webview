@@ -27,7 +27,7 @@ edition = "2024"
 license = "MIT"
 categories = ["gui"]
 keywords = ["gui", "ui", "widgets", "webview", "iced"]
-rust-version = "1.85"
+rust-version = "1.93"
 
 [workspace.dependencies]
 iced_webview = { version = "0.15.0-dev", path = "." }
@@ -40,14 +40,14 @@ url = "2.5"
 wry = "0.55"
 
 [patch.crates-io]
-iced.git = "https://github.com/iced-rs/iced.git"
-iced.rev = "c3d2cfd0a8503fd4b13754467953b427be259c55"
+iced.git = "https://github.com/njust/iced.git"
+iced.branch = "dev"
 
-iced_core.git = "https://github.com/iced-rs/iced.git"
-iced_core.rev = "c3d2cfd0a8503fd4b13754467953b427be259c55"
+iced_core.git = "https://github.com/njust/iced.git"
+iced_core.branch = "dev"
 
-iced_runtime.git = "https://github.com/iced-rs/iced.git"
-iced_runtime.rev = "c3d2cfd0a8503fd4b13754467953b427be259c55"
+iced_runtime.git = "https://github.com/njust/iced.git"
+iced_runtime.branch = "dev"
 
 # For testing new bleeding edge iced features
 # iced.path = "../../iced"
