@@ -730,6 +730,23 @@ pub fn reload(target: impl Into<widget::Id>) -> Task<()> {
     })
 }
 
+/// Moves keyboard focus into the webview with the given id.
+pub fn focus(target: impl Into<widget::Id>) -> Task<()> {
+    with_webview(target, |webview, sender| {
+        let _ = webview.focus();
+        let _ = sender.send(());
+    })
+}
+
+/// Moves keyboard focus from the webview with the given id back to the
+/// window, so iced widgets receive key presses again.
+pub fn focus_parent(target: impl Into<widget::Id>) -> Task<()> {
+    with_webview(target, |webview, sender| {
+        let _ = webview.focus_parent();
+        let _ = sender.send(());
+    })
+}
+
 /// Opens the web inspector of the webview with the given id, if it was
 /// created with [`Webview::devtools`].
 #[cfg(any(debug_assertions, feature = "devtools"))]
