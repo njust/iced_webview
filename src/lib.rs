@@ -403,6 +403,11 @@ impl<Message> Webview<'_, Message> {
             .with_headers(self.headers.clone().into_owned())
             .with_bounds(into_rect(bounds, scale.total()))
             .with_visible(self.visible)
+            // A webview is created whenever its widget is laid out anew, such
+            // as when it moves elsewhere in the layout: taking the keyboard
+            // then would leave the window's widgets without key presses, and
+            // clicking them does not give it back on Windows. Use [`focus`].
+            .with_focused(false)
             .with_incognito(self.incognito)
             .with_devtools(self.devtools);
 
